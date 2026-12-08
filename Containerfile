@@ -4,7 +4,9 @@ RUN corepack enable pnpm
 FROM base AS deps
 WORKDIR /app
 COPY package.json pnpm-lock.yaml ./
-RUN pnpm install --frozen-lockfile --ignore-scripts
+# The pnpm store is a cache mount that stays on the build host, so a lockfile change downloads only new packages.
+RUN --mount=type=cache,id=ij-pnpm-store,target=/pnpm/store \
+    pnpm install --frozen-lockfile --ignore-scripts --store-dir /pnpm/store --package-import-method copy
 
 FROM base AS builder
 WORKDIR /app
@@ -22,7 +24,8 @@ RUN pnpm build
 FROM base AS prod-deps
 WORKDIR /app
 COPY package.json pnpm-lock.yaml ./
-RUN pnpm install --frozen-lockfile --prod --ignore-scripts
+RUN --mount=type=cache,id=ij-pnpm-store,target=/pnpm/store \
+    pnpm install --frozen-lockfile --prod --ignore-scripts --store-dir /pnpm/store --package-import-method copy
 
 FROM node:22-alpine AS runner
 WORKDIR /app

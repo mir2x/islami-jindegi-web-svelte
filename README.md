@@ -122,9 +122,10 @@ The dashboards and alerts that read all this are in `../islami-jindegi-rust-api/
 
 ## Deploy
 
-A push to `main` runs `.github/workflows/deploy.yml`: it builds the image from the `Dockerfile` (multi-stage,
-`node:22-alpine`, non-root) in GitHub Actions, copies it to the VPS and restarts the `ij-web` unit, then health-checks it
-and rolls back to the previous image on failure. The server runbook is
+A push to `main` runs `.github/workflows/deploy.yml`, which SSHes to the VPS and runs `~/ij/deploy.sh web <sha>`
+(source: `../islami-jindegi-rust-api/deploy/build/deploy.sh`). The server fetches the commit, builds the image with podman
+from the `Containerfile` (multi-stage, `node:22-alpine`, non-root), restarts the `ij-web` unit, health-checks it and rolls
+back to the previous image on failure. From any device with SSH access: `ssh ij '~/ij/deploy.sh web'`. The server runbook is
 `../islami-jindegi-rust-api/deploy/SERVER.md`. The image needs only `sharp` and `adhan` in `node_modules` at runtime.
 Pass the variables above as container environment; the build args only set defaults.
 
