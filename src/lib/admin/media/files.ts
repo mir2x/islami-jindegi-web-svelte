@@ -15,7 +15,7 @@ const ALLOWED_MIME_TYPES = new Set([
 	'audio/x-m4a',
 	'application/pdf'
 ]);
-export const MAX_UPLOAD_BYTES = 200 * 1024 * 1024;
+export const MAX_UPLOAD_BYTES = 1024 * 1024 * 1024;
 const TYPE_LABELS: Record<MediaType, string> = { image: 'image', audio: 'audio', document: 'PDF' };
 
 export type FilterType = 'all' | MediaType;
@@ -35,7 +35,7 @@ const mediaTypeOf = (mime: string): MediaType => (mime.startsWith('image/') ? 'i
 export function validateUpload(file: File, accept?: MediaType): string | null {
 	if (!ALLOWED_MIME_TYPES.has(file.type)) return `Unsupported file type${file.type ? ` (${file.type})` : ''}`;
 	if (accept && mediaTypeOf(file.type) !== accept) return `Only ${TYPE_LABELS[accept]} files can be uploaded here`;
-	if (file.size > MAX_UPLOAD_BYTES) return 'File must be under 200 MB';
+	if (file.size > MAX_UPLOAD_BYTES) return 'File must be under 1 GB';
 	return null;
 }
 

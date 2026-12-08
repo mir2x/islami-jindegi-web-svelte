@@ -55,7 +55,7 @@
 </script>
 
 <div class="relative h-full flex overflow-hidden" use:fileDrop={{ onfiles: queue.enqueue, ondrag: (d) => (dragging = d) }}>
-	<DropOverlay show={dragging} hint="Images, audio and PDFs up to 200 MB" />
+	<DropOverlay show={dragging} hint="Images, audio and PDFs up to 1 GB" />
 
 	<div class="flex-1 flex flex-col overflow-hidden">
 		<div class="shrink-0 px-4 sm:px-8 pt-8 pb-4 bg-background">

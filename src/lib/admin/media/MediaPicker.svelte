@@ -65,7 +65,7 @@
 	}
 
 	const result = $derived(browser.loader.result);
-	const hint = $derived(accept ? `${accept === 'document' ? 'PDF' : accept === 'image' ? 'Image' : 'Audio'} files up to 200 MB` : 'Images, audio and PDFs up to 200 MB');
+	const hint = $derived(accept ? `${accept === 'document' ? 'PDF' : accept === 'image' ? 'Image' : 'Audio'} files up to 1 GB` : 'Images, audio and PDFs up to 1 GB');
 </script>
 
 <Modal {open} title="Media Library" onclose={close} class="top-4 max-w-7xl h-[92vh] max-h-[92vh] p-0">
