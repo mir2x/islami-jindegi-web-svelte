@@ -9,7 +9,7 @@
 	import { localePath, useT } from '#lib/i18n/use-t.svelte.ts';
 	import { cn } from '#lib/utils.ts';
 	import { auth } from '../auth.svelte.ts';
-	import { NAV } from './nav.ts';
+	import { NAV_GROUPS } from './nav.ts';
 
 	interface Props {
 		/** Icon-only rail (desktop, collapsed). */
@@ -23,89 +23,83 @@
 
 	const t = useT('AdminNav');
 	const site = $derived(localePath('/'));
-	const btn = 'p-1.5 rounded-lg text-sidebar-foreground/55 hover:text-sidebar-accent-foreground hover:bg-sidebar-accent transition-colors';
-	const wide =
-		'flex items-center gap-2 px-2 py-1.5 rounded-lg text-base font-medium text-sidebar-foreground/65 hover:text-sidebar-accent-foreground hover:bg-sidebar-accent transition-colors';
-	const ring = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring';
+	// Focus shows at once (no transition on the ring), inset so it never clips against the panel's edge.
+	const ring = cn('outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sidebar-ring');
+	const iconBtn = cn(
+		'grid size-8 shrink-0 place-items-center rounded-md text-sidebar-foreground/70 transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground active:bg-sidebar-accent/70 disabled:pointer-events-none disabled:opacity-50',
+		ring
+	);
 </script>
 
-<div class={cn('flex items-center h-[74px] shrink-0 py-5', collapsed ? 'justify-center px-3' : 'gap-3 px-5')}>
+<div class={cn('flex h-14 shrink-0 items-center border-b border-sidebar-border', collapsed ? 'justify-center px-2' : 'gap-2.5 px-3')}>
 	<a
 		href={site}
 		target="_blank"
 		rel="noopener noreferrer"
 		aria-label="Open Islami Jindegi website in a new tab"
 		title="Open Islami Jindegi website"
-		class={cn(
-			'w-9 h-9 rounded-xl bg-sidebar-primary flex items-center justify-center text-sidebar-primary-foreground text-sm font-black tracking-wider shrink-0 shadow-lg shadow-sidebar-primary/30 transition-transform hover:scale-105',
-			ring
-		)}>IJ</a
+		class={cn('grid size-8 shrink-0 place-items-center rounded-md bg-sidebar-primary text-[13px] font-bold text-sidebar-primary-foreground', ring)}>IJ</a
 	>
 	{#if !collapsed}
-		<a
-			href={site}
-			target="_blank"
-			rel="noopener noreferrer"
-			aria-label="Open Islami Jindegi website in a new tab"
-			class={cn('min-w-0 flex-1 rounded-md hover:text-sidebar-accent-foreground', ring)}
-		>
-			<p class="text-lg font-bold leading-tight text-sidebar-foreground truncate">{t('brand')}</p>
-			<p class="text-sm font-semibold tracking-[0.16em] uppercase text-sidebar-foreground/45 mt-0.5">{t('brandSub')}</p>
+		<a href={site} target="_blank" rel="noopener noreferrer" aria-label="Open Islami Jindegi website in a new tab" class={cn('min-w-0 flex-1 rounded-md', ring)}>
+			<span class="block truncate text-[15px] font-semibold leading-snug text-sidebar-accent-foreground">{t('brand')}</span>
+			<span class="block text-[13px] leading-snug text-sidebar-foreground/70">{t('brandSub')}</span>
 		</a>
-		{#if ontoggle}<button type="button" onclick={ontoggle} aria-label={t('collapseSidebar')} title={t('collapseSidebar')} class={cn('shrink-0 text-sidebar-foreground/50', btn)}
-				><PanelLeftClose class="w-4 h-4" /></button
+		{#if ontoggle}<button type="button" onclick={ontoggle} aria-label={t('collapseSidebar')} title={t('collapseSidebar')} class={iconBtn}><PanelLeftClose class="size-4" /></button
 			>{/if}
 	{/if}
 </div>
 
 {#if collapsed && ontoggle}
-	<div class="flex justify-center pb-2">
-		<button type="button" onclick={ontoggle} aria-label={t('expandSidebar')} title={t('expandSidebar')} class={btn}><PanelLeftOpen class="w-4 h-4" /></button>
+	<div class="flex justify-center pt-2">
+		<button type="button" onclick={ontoggle} aria-label={t('expandSidebar')} title={t('expandSidebar')} class={iconBtn}><PanelLeftOpen class="size-4" /></button>
 	</div>
 {/if}
 
-<div class="mx-4 h-px bg-sidebar-border"></div>
-
-<nav class={cn('flex-1 pt-4 pb-4 flex flex-col gap-0.5 overflow-y-auto', collapsed ? 'px-2' : 'px-3')}>
-	{#if !collapsed}<p class="px-2 pt-1 pb-2.5 text-sm font-bold uppercase tracking-[0.18em] text-sidebar-foreground/35">{t('navigation')}</p>{/if}
-	{#each NAV as item (item.href)}
-		{@const href = localePath(item.href)}
-		{@const active = 'exact' in item ? page.url.pathname === href : page.url.pathname.startsWith(href)}
-		{@const label = t(item.key)}
-		<a
-			{href}
-			onclick={onnavigate}
-			title={collapsed ? label : undefined}
-			aria-current={active ? 'page' : undefined}
-			class={cn(
-				'flex items-center gap-2.5 rounded-lg text-base font-medium transition-all duration-150',
-				collapsed ? 'justify-center px-0 py-2.5' : 'px-3 py-2.5',
-				active
-					? 'bg-sidebar-primary text-sidebar-primary-foreground shadow-md shadow-sidebar-primary/25 font-semibold'
-					: 'text-sidebar-foreground/65 hover:text-sidebar-accent-foreground hover:bg-sidebar-accent'
-			)}
-		>
-			<item.icon class="w-4 h-4 shrink-0" />
-			{#if !collapsed}<span>{label}</span>{/if}
-		</a>
+<nav aria-label={t('navigation')} class={cn('flex flex-1 flex-col overflow-y-auto py-2', collapsed ? 'px-2' : 'px-2.5')}>
+	{#each NAV_GROUPS as section, i (section.group ?? 'top')}
+		{#if section.group}
+			{#if collapsed}
+				<div class="mx-2 my-2 h-px bg-sidebar-border" role="presentation"></div>
+			{:else}
+				<p class="px-2.5 pb-1 pt-4 text-[13px] font-medium text-sidebar-foreground/60">{t(section.group)}</p>
+			{/if}
+		{/if}
+		<ul class={cn('flex flex-col gap-px', i === 0 && !collapsed && 'pt-1')}>
+			{#each section.items as item (item.href)}
+				{@const href = localePath(item.href)}
+				{@const active = 'exact' in item ? page.url.pathname === href : page.url.pathname.startsWith(href)}
+				{@const label = t(item.key)}
+				<li>
+					<a
+						{href}
+						onclick={onnavigate}
+						title={collapsed ? label : undefined}
+						aria-label={collapsed ? label : undefined}
+						aria-current={active ? 'page' : undefined}
+						class={cn(
+							'relative flex h-9 items-center rounded-md text-[15px] transition-colors',
+							collapsed ? 'justify-center' : 'gap-3 px-2.5',
+							active
+								? 'bg-sidebar-accent font-medium text-sidebar-accent-foreground before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:rounded-full before:bg-sidebar-primary'
+								: 'text-sidebar-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground active:bg-sidebar-accent',
+							ring
+						)}
+					>
+						<item.icon class={cn('size-4 shrink-0', active ? 'text-sidebar-primary' : 'text-sidebar-foreground/60')} />
+						{#if !collapsed}<span class="truncate">{label}</span>{/if}
+					</a>
+				</li>
+			{/each}
+		</ul>
 	{/each}
 </nav>
 
-<div class={cn('border-t border-sidebar-border shrink-0', collapsed ? 'py-3 flex flex-col items-center gap-2.5' : 'px-3 py-3 flex flex-col gap-2.5')}>
-	{#if collapsed}
-		<button type="button" onclick={ontheme} aria-label={dark ? t('switchToLight') : t('switchToDark')} title={dark ? t('lightMode') : t('darkMode')} class={btn}>
-			{#if dark}<Sun class="w-4 h-4" />{:else}<Moon class="w-4 h-4" />{/if}
-		</button>
-		<button type="button" onclick={auth.clear} aria-label={t('signOut')} title={t('signOut')} class={btn}><LogOut class="w-4 h-4" /></button>
-		<p class="text-sm font-medium text-sidebar-foreground/30">v1</p>
-	{:else}
-		<LocaleSwitcher class="self-start" />
-		<div class="flex items-center justify-between">
-			<button type="button" onclick={ontheme} class={wide}>
-				{#if dark}<Sun class="w-4 h-4 shrink-0" />{:else}<Moon class="w-4 h-4 shrink-0" />{/if}
-				<span>{dark ? t('lightMode') : t('darkMode')}</span>
-			</button>
-			<button type="button" onclick={auth.clear} title={t('signOut')} aria-label={t('signOut')} class={wide}><LogOut class="w-4 h-4 shrink-0" /></button>
-		</div>
-	{/if}
+<div class={cn('shrink-0 border-t border-sidebar-border', collapsed ? 'flex flex-col items-center gap-1 py-2' : 'flex items-center gap-1 px-2.5 py-2')}>
+	{#if !collapsed}<LocaleSwitcher class="mr-auto border-sidebar-border" />{/if}
+	<button type="button" onclick={ontheme} aria-label={dark ? t('switchToLight') : t('switchToDark')} title={dark ? t('lightMode') : t('darkMode')} class={iconBtn}>
+		{#if dark}<Sun class="size-4" />{:else}<Moon class="size-4" />{/if}
+	</button>
+	<button type="button" onclick={auth.clear} aria-label={t('signOut')} title={t('signOut')} class={iconBtn}><LogOut class="size-4" /></button>
+	{#if collapsed}<p class="pt-1 text-[13px] text-sidebar-foreground/60">v1</p>{/if}
 </div>

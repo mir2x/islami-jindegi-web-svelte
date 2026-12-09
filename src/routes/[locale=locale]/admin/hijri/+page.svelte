@@ -1,9 +1,6 @@
 <script lang="ts">
 	import HijriList from '#lib/admin/hijri/HijriList.svelte';
-	import HijriOffsets from '#lib/admin/hijri/HijriOffsets.svelte';
 </script>
 
-<div class="mx-auto max-w-5xl p-4 sm:p-5">
-	<HijriOffsets />
-</div>
+<!-- The country offsets sit beside the sightings (HijriList's side panel): an offset is the default a sighting overrides. -->
 <HijriList />

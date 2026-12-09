@@ -1,12 +1,13 @@
 <script lang="ts">
+	import Trash2 from '@lucide/svelte/icons/trash-2';
 	import { onMount } from 'svelte';
 	import type { HijriCountryOffset } from '#lib/types.ts';
 	import { ApiError, api } from '../api.ts';
 	import { toast } from '../toast.svelte.ts';
 	import Button from '../ui/Button.svelte';
-	import Card from '../ui/Card.svelte';
 	import ConfirmDialog from '../ui/ConfirmDialog.svelte';
 	import { inp } from '../ui/classes.ts';
+	import Skeleton from '../ui/Skeleton.svelte';
 
 	const MIN = -3;
 	const MAX = 3;
@@ -79,20 +80,28 @@
 	}
 </script>
 
-<Card title="Country Offsets">
-	<p class="text-sm text-muted-foreground">
-		Days a country's Hijri months start after the Saudi (Umm al-Qura) calendar when no sighting is recorded for that month. A country with no row follows Saudi exactly. The app
-		keeps a copy and refreshes it daily.
-	</p>
+<section aria-labelledby="hijri-offsets-title" class="rounded-xl border bg-card">
+	<header class="border-b px-4 py-3.5">
+		<h2 id="hijri-offsets-title" class="text-base font-semibold">Country Offsets</h2>
+		<p class="mt-1 text-[13px] leading-relaxed text-muted-foreground">
+			Days a country's Hijri months start after the Saudi (Umm al-Qura) calendar when no sighting is recorded for that month. A country with no row follows Saudi exactly. The app
+			keeps a copy and refreshes it daily.
+		</p>
+	</header>
 
 	{#if loading}
-		<p class="text-sm text-muted-foreground">Loading…</p>
+		<ul class="divide-y divide-border/60" aria-busy="true">
+			{#each { length: 3 } as _, i (i)}
+				<li class="flex items-center gap-3 px-4 py-2.5"><Skeleton class="h-4 w-8" /><Skeleton class="h-8 w-16" /><Skeleton class="h-4 w-10" /></li>
+			{/each}
+		</ul>
 	{:else}
-		<ul class="divide-y divide-border rounded-lg border">
+		<ul class="divide-y divide-border/60">
 			{#each rows as row (row.countryCode)}
 				{@const value = draft[row.countryCode] ?? String(row.offsetDays)}
-				<li class="flex items-center gap-3 px-3 py-2">
-					<span class="w-12 rounded bg-muted px-2 py-0.5 text-center font-mono text-sm font-bold">{row.countryCode}</span>
+				{@const dirty = value !== String(row.offsetDays)}
+				<li class="flex min-h-13 items-center gap-3 px-4 py-2">
+					<span class="w-8 text-sm font-semibold">{row.countryCode}</span>
 					<input
 						type="number"
 						min={MIN}
@@ -101,33 +110,41 @@
 						aria-label={`${row.countryCode} offset in days`}
 						{value}
 						oninput={(e) => (draft[row.countryCode] = e.currentTarget.value)}
-						class={inp('w-20')}
+						class={inp('w-16 tabular-nums')}
 					/>
-					<span class="text-xs text-muted-foreground">days</span>
-					<div class="ml-auto flex gap-2">
-						<Button size="sm" variant="outline" disabled={busy || value === String(row.offsetDays)} onclick={() => save(row.countryCode, value)}>Save</Button>
-						<Button size="sm" variant="ghost" disabled={busy} onclick={() => (removing = row)}>Remove</Button>
+					<span class="text-[13px] text-muted-foreground">days</span>
+					<div class="ml-auto flex items-center gap-1">
+						{#if dirty}<Button size="sm" disabled={busy} onclick={() => save(row.countryCode, value)}>Save</Button>{/if}
+						<Button
+							size="icon"
+							variant="ghost"
+							disabled={busy}
+							onclick={() => (removing = row)}
+							aria-label={`Remove ${row.countryCode}`}
+							title="Remove"
+							class="text-muted-foreground hover:text-destructive"><Trash2 class="size-4" /></Button
+						>
 					</div>
 				</li>
 			{:else}
-				<li class="px-3 py-4 text-sm text-muted-foreground">No offsets: every country follows the Saudi calendar.</li>
+				<li class="px-4 py-6 text-sm text-muted-foreground">No offsets: every country follows the Saudi calendar.</li>
 			{/each}
 		</ul>
 
-		<form onsubmit={add} class="flex flex-wrap items-center gap-3">
+		<form onsubmit={add} class="flex flex-wrap items-center gap-2 border-t bg-muted/30 px-4 py-3">
 			<input
 				value={newCode}
 				oninput={(e) => (newCode = e.currentTarget.value.toUpperCase().slice(0, 2))}
 				placeholder="Code (e.g. TR)"
 				aria-label="Country code"
-				class={inp('w-36')}
+				class={inp('w-32 bg-card')}
 			/>
-			<input type="number" min={MIN} max={MAX} step="1" bind:value={newDays} aria-label="Offset in days" class={inp('w-20')} />
-			<span class="text-xs text-muted-foreground">days</span>
-			<Button type="submit" disabled={busy}>Add country</Button>
+			<input type="number" min={MIN} max={MAX} step="1" bind:value={newDays} aria-label="Offset in days" class={inp('w-14 bg-card tabular-nums')} />
+			<span class="text-[13px] text-muted-foreground">days</span>
+			<Button type="submit" variant="outline" disabled={busy} class="ml-auto">Add country</Button>
 		</form>
 	{/if}
-</Card>
+</section>
 
 <ConfirmDialog open={removing !== null} title="Remove offset" {busy} confirmLabel="Remove" busyLabel="Removing..." onconfirm={remove} oncancel={() => (removing = null)}>
 	{#if removing}

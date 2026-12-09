@@ -20,27 +20,50 @@ import Bell from '@lucide/svelte/icons/bell';
 import CalendarDays from '@lucide/svelte/icons/calendar-days';
 import MessageCircleQuestion from '@lucide/svelte/icons/message-circle-question';
 
-/** Sidebar entries; `key` is the AdminNav message key. */
-export const NAV = [
-	{ key: 'dashboard', href: '/admin', icon: LayoutDashboard, exact: true },
-	{ key: 'media', href: '/admin/media', icon: Images },
-	{ key: 'books', href: '/admin/books', icon: BookOpen },
-	{ key: 'authors', href: '/admin/authors', icon: Users },
-	{ key: 'categories', href: '/admin/categories', icon: Tag },
-	{ key: 'topics', href: '/admin/topics', icon: LayoutGrid },
-	{ key: 'malfuzat', href: '/admin/malfuzat', icon: ScrollText },
-	{ key: 'masail', href: '/admin/masail', icon: HelpCircle },
-	{ key: 'questions', href: '/admin/questions', icon: MessageCircleQuestion },
-	{ key: 'dua', href: '/admin/dua', icon: Sparkles },
-	{ key: 'bayan', href: '/admin/bayan', icon: Mic },
-	{ key: 'articles', href: '/admin/articles', icon: Newspaper },
-	{ key: 'news', href: '/admin/news', icon: Rss },
-	{ key: 'madrasah', href: '/admin/madrasah', icon: School },
-	{ key: 'namazTimes', href: '/admin/namaz-times', icon: Clock },
-	{ key: 'pages', href: '/admin/pages', icon: FileText },
-	{ key: 'hijri', href: '/admin/hijri', icon: Moon },
-	{ key: 'notifications', href: '/admin/notifications', icon: Bell },
-	{ key: 'popup', href: '/admin/popup', icon: CalendarDays },
-	{ key: 'offlineSync', href: '/admin/offline-sync', icon: CloudDownload },
-	{ key: 'admins', href: '/admin/admins', icon: ShieldCheck }
+/**
+ * Sidebar entries in groups; `key` is the AdminNav message key, `group` names the group's heading
+ * (AdminNav too) and is null for the ungrouped first entry.
+ */
+export const NAV_GROUPS = [
+	{ group: null, items: [{ key: 'dashboard', href: '/admin', icon: LayoutDashboard, exact: true }] },
+	{
+		group: 'groupContent',
+		items: [
+			{ key: 'books', href: '/admin/books', icon: BookOpen },
+			{ key: 'authors', href: '/admin/authors', icon: Users },
+			{ key: 'categories', href: '/admin/categories', icon: Tag },
+			{ key: 'topics', href: '/admin/topics', icon: LayoutGrid },
+			{ key: 'malfuzat', href: '/admin/malfuzat', icon: ScrollText },
+			{ key: 'masail', href: '/admin/masail', icon: HelpCircle },
+			{ key: 'dua', href: '/admin/dua', icon: Sparkles },
+			{ key: 'bayan', href: '/admin/bayan', icon: Mic },
+			{ key: 'articles', href: '/admin/articles', icon: Newspaper },
+			{ key: 'news', href: '/admin/news', icon: Rss },
+			{ key: 'pages', href: '/admin/pages', icon: FileText },
+			{ key: 'media', href: '/admin/media', icon: Images }
+		]
+	},
+	{
+		group: 'groupCommunication',
+		items: [
+			{ key: 'questions', href: '/admin/questions', icon: MessageCircleQuestion },
+			{ key: 'notifications', href: '/admin/notifications', icon: Bell },
+			{ key: 'popup', href: '/admin/popup', icon: CalendarDays }
+		]
+	},
+	{
+		group: 'groupServices',
+		items: [
+			{ key: 'madrasah', href: '/admin/madrasah', icon: School },
+			{ key: 'namazTimes', href: '/admin/namaz-times', icon: Clock },
+			{ key: 'hijri', href: '/admin/hijri', icon: Moon }
+		]
+	},
+	{
+		group: 'groupSystem',
+		items: [
+			{ key: 'offlineSync', href: '/admin/offline-sync', icon: CloudDownload },
+			{ key: 'admins', href: '/admin/admins', icon: ShieldCheck }
+		]
+	}
 ] as const;

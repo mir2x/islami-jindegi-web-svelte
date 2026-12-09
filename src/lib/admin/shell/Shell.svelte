@@ -51,6 +51,11 @@
 	});
 
 	const site = $derived(localePath('/'));
+	const ring = cn('outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sidebar-ring');
+	const iconBtn = cn(
+		'grid size-9 shrink-0 place-items-center rounded-md text-sidebar-foreground/70 transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground active:bg-sidebar-accent/70 disabled:pointer-events-none disabled:opacity-50',
+		ring
+	);
 </script>
 
 <!-- Real enforcement lives in the API's [Authorize] attributes: this only decides whether to show the dashboard chrome. -->
@@ -58,42 +63,36 @@
 	<SignIn />
 {:else}
 	<div class="flex h-screen bg-background">
-		<aside class={cn('hidden md:flex flex-col shrink-0 bg-sidebar border-r border-sidebar-border transition-all duration-200', collapsed ? 'w-[68px]' : 'w-[220px]')}>
+		<aside class={cn('hidden md:flex flex-col shrink-0 bg-sidebar border-r border-sidebar-border', collapsed ? 'w-16' : 'w-60')}>
 			<NavPanel {collapsed} {dark} ontheme={toggleTheme} ontoggle={toggleCollapsed} />
 		</aside>
 
 		{#if mobileOpen}
 			<div class="fixed inset-0 z-50 md:hidden">
-				<button type="button" tabindex="-1" aria-label="Close menu" class="absolute inset-0 bg-black/40" onclick={() => (mobileOpen = false)}></button>
-				<aside class="absolute inset-y-0 left-0 flex w-[240px] flex-col bg-sidebar border-r border-sidebar-border shadow-lg animate-in slide-in-from-left duration-200">
+				<button type="button" tabindex="-1" aria-label="Close menu" class="absolute inset-0 bg-background/70" onclick={() => (mobileOpen = false)}></button>
+				<aside
+					class="absolute inset-y-0 left-0 flex w-64 flex-col bg-sidebar border-r border-sidebar-border motion-safe:animate-in motion-safe:slide-in-from-left motion-safe:duration-200"
+				>
 					<NavPanel {dark} ontheme={toggleTheme} onnavigate={() => (mobileOpen = false)} />
 				</aside>
 			</div>
 		{/if}
 
 		<div class="flex flex-1 flex-col min-w-0 min-h-0">
-			<div class="md:hidden flex items-center gap-3 h-14 px-4 border-b border-sidebar-border bg-sidebar shrink-0">
-				<button
-					type="button"
-					onclick={() => (mobileOpen = true)}
-					aria-label={t('openMenu')}
-					class="p-1.5 -ml-1.5 rounded-lg text-sidebar-foreground/70 hover:bg-sidebar-accent transition-colors"><Menu class="w-5 h-5" /></button
-				>
+			<div class="md:hidden flex items-center gap-2.5 h-14 px-3 border-b border-sidebar-border bg-sidebar shrink-0">
+				<button type="button" onclick={() => (mobileOpen = true)} aria-label={t('openMenu')} class={iconBtn}><Menu class="size-5" /></button>
 				<a
 					href={site}
 					target="_blank"
 					rel="noopener noreferrer"
 					aria-label="Open Islami Jindegi website in a new tab"
-					class="w-7 h-7 rounded-lg bg-sidebar-primary flex items-center justify-center text-sidebar-primary-foreground text-sm font-black shrink-0">IJ</a
+					class={cn('grid size-8 shrink-0 place-items-center rounded-md bg-sidebar-primary text-[13px] font-bold text-sidebar-primary-foreground', ring)}>IJ</a
 				>
-				<a href={site} target="_blank" rel="noopener noreferrer" class="min-w-0 text-lg font-bold text-sidebar-foreground truncate rounded-md">{t('brand')} {t('brandSub')}</a>
-				<button
-					type="button"
-					onclick={toggleTheme}
-					aria-label={dark ? t('switchToLight') : t('switchToDark')}
-					class="ml-auto p-1.5 rounded-lg text-sidebar-foreground/70 hover:bg-sidebar-accent transition-colors"
+				<a href={site} target="_blank" rel="noopener noreferrer" class={cn('min-w-0 truncate rounded-md text-[15px] font-semibold text-sidebar-accent-foreground', ring)}
+					>{t('brand')} <span class="font-normal text-sidebar-foreground/70">{t('brandSub')}</span></a
 				>
-					{#if dark}<Sun class="w-5 h-5" />{:else}<Moon class="w-5 h-5" />{/if}
+				<button type="button" onclick={toggleTheme} aria-label={dark ? t('switchToLight') : t('switchToDark')} class={cn(iconBtn, 'ml-auto')}>
+					{#if dark}<Sun class="size-5" />{:else}<Moon class="size-5" />{/if}
 				</button>
 			</div>
 			<!-- scrollbar-gutter keeps a short loading state from shifting the page sideways when rows land. -->

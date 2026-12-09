@@ -32,7 +32,11 @@
     "offlineSync": "Offline Sync",
     "topics": "Topics",
     "notifications": "Notifications",
-    "popup": "Daily Popup"
+    "popup": "Daily Popup",
+    "groupContent": "Content",
+    "groupCommunication": "Communication",
+    "groupServices": "Services",
+    "groupSystem": "System"
   },
   "BooksAdmin": {
     "selectChapterPrompt": "Select a chapter or subchapter from the hierarchy, or add a new one.",

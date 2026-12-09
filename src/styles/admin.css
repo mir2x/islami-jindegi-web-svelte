@@ -1,32 +1,61 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: brand · redesign: full (done so far: the sidebar, /admin/hijri)
+ * nav: the project's sidebar, grouped (content, communication, services, system) · signature: the grouped sidebar, a quiet active row with a brand-teal edge · states: active, hover, pressed, focus
+ * axes: kept · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P3 H4 E4 S3 R5 V3 · weakest: S, a sidebar is a familiar object by design; kept it the project's own teal and Bangla type rather than inventing a look */
+
 /* Admin dashboard only: imported by the admin layout, so the public bundle never carries it.
    `admin` stays on <html> while the dashboard is open; `dark` follows the admin's own preference.
    Dark mode takes the shared tokens from `.dark` in app.css and only fills in what the public
-   palette lacks (charts/sidebar). Light mode keeps the :root palette but re-lights the sidebar. */
+   palette lacks (charts/sidebar). Light mode keeps the :root palette but re-lights the sidebar.
+   The raw admin colours live in --admin-* tokens; nothing outside this file reads them, so the
+   public site is unaffected even when this stylesheet stays loaded after leaving the dashboard. */
+:root {
+	--admin-teal-950: #0b2631;
+	--admin-teal-900: #0f2f3c;
+	--admin-teal-800: #163f4f;
+	--admin-teal-700: #19546c;
+	--admin-teal-600: #2d6d84;
+	--admin-teal-500: #085053;
+	--admin-mint-400: #7ec7b2;
+	--admin-mint-500: #52a793;
+	--admin-mint-200: #bedbd7;
+	--admin-mint-100: #daf5f2;
+	--admin-ink-on-mint: #0a3a3a;
+	--admin-hairline-dark: oklch(1 0 0 / 10%);
+	--admin-paper: #ffffff;
+	--admin-slate-700: #2f4a50;
+	--admin-green-600: #1f8a70;
+	--admin-green-50: #e7f4ef;
+	--admin-green-900: #14564a;
+	--admin-hairline-light: #e5eae8;
+	--admin-cell-selected: oklch(0.64 0.22 150 / 0.12);
+}
+
 .admin.dark {
-	--chart-1: #7ec7b2;
-	--chart-2: #52a793;
-	--chart-3: #bedbd7;
-	--chart-4: #2d6d84;
-	--chart-5: #085053;
-	--sidebar: #0f2f3c;
-	--sidebar-foreground: #bedbd7;
-	--sidebar-primary: #7ec7b2;
-	--sidebar-primary-foreground: #0a3a3a;
-	--sidebar-accent: #19546c;
-	--sidebar-accent-foreground: #daf5f2;
-	--sidebar-border: oklch(1 0 0 / 10%);
-	--sidebar-ring: #7ec7b2;
+	--chart-1: var(--admin-mint-400);
+	--chart-2: var(--admin-mint-500);
+	--chart-3: var(--admin-mint-200);
+	--chart-4: var(--admin-teal-600);
+	--chart-5: var(--admin-teal-500);
+	--sidebar: var(--admin-teal-950);
+	--sidebar-foreground: var(--admin-mint-200);
+	--sidebar-primary: var(--admin-mint-400);
+	--sidebar-primary-foreground: var(--admin-ink-on-mint);
+	--sidebar-accent: var(--admin-teal-800);
+	--sidebar-accent-foreground: var(--admin-mint-100);
+	--sidebar-border: var(--admin-hairline-dark);
+	--sidebar-ring: var(--admin-mint-400);
 }
 
 .admin:not(.dark) {
-	--sidebar: #ffffff;
-	--sidebar-foreground: #2f4a50;
-	--sidebar-primary: #1f8a70;
-	--sidebar-primary-foreground: #ffffff;
-	--sidebar-accent: #e7f4ef;
-	--sidebar-accent-foreground: #14564a;
-	--sidebar-border: #e5eae8;
-	--sidebar-ring: #1f8a70;
+	--sidebar: var(--admin-paper);
+	--sidebar-foreground: var(--admin-slate-700);
+	--sidebar-primary: var(--admin-green-600);
+	--sidebar-primary-foreground: var(--admin-paper);
+	--sidebar-accent: var(--admin-green-50);
+	--sidebar-accent-foreground: var(--admin-green-900);
+	--sidebar-border: var(--admin-hairline-light);
+	--sidebar-ring: var(--admin-green-600);
 }
 
 /* ─── Tiptap Editor ─────────────────────────────────────────────────────── */
@@ -146,7 +175,7 @@
 	font-weight: 600;
 }
 .ProseMirror .selectedCell::after {
-	background: oklch(0.64 0.22 150 / 0.12);
+	background: var(--admin-cell-selected);
 	content: '';
 	position: absolute;
 	inset: 0;

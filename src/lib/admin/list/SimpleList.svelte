@@ -59,6 +59,8 @@
 		page?: number;
 		/** Clicking a row opens the editor. */
 		clickable?: boolean;
+		/** A side panel beside the table (ListPage `aside`). */
+		aside?: Snippet;
 	}
 
 	let {
@@ -82,7 +84,8 @@
 		filters,
 		filteredHint = 'Try a different search',
 		page = $bindable(1),
-		clickable = true
+		clickable = true,
+		aside
 	}: Props = $props();
 
 	const PAGE_SIZE = 20;
@@ -170,11 +173,12 @@
 	totalPages={loader.totalPages}
 	onpage={(p) => (page = p)}
 	loading={loader.loading}
+	{aside}
 >
 	<DataTable fixed={false} widths={[...cols.map((c) => c.width ?? ''), 'w-24']} {minWidth}>
 		{#snippet head()}
-			{#each cols as c (c.label)}<th class="text-left px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{c.label}</th>{/each}
-			<th class="px-5 py-3.5"></th>
+			{#each cols as c (c.label)}<th class="text-left px-5 py-3 text-[13px] font-medium text-muted-foreground">{c.label}</th>{/each}
+			<th class="px-5 py-3"></th>
 		{/snippet}
 
 		{#if loader.loading && !result}

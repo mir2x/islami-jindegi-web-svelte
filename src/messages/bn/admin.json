@@ -32,7 +32,11 @@
     "offlineSync": "অফলাইন সিঙ্ক",
     "topics": "বিষয়ভিত্তিক",
     "notifications": "নোটিফিকেশন",
-    "popup": "দৈনিক পপআপ"
+    "popup": "দৈনিক পপআপ",
+    "groupContent": "কনটেন্ট",
+    "groupCommunication": "যোগাযোগ",
+    "groupServices": "সেবা",
+    "groupSystem": "সিস্টেম"
   },
   "BooksAdmin": {
     "selectChapterPrompt": "হায়ারার্কি থেকে একটি অধ্যায় বা উপ-অধ্যায় নির্বাচন করুন, অথবা নতুন যোগ করুন।",
