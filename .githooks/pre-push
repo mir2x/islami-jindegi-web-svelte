@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Runs before every `git push`: pnpm check (svelte-check: types and Svelte errors). Skip once: git push --no-verify
+# Enable on a fresh clone: git config core.hooksPath .githooks
+# Tests the working tree; a commit that already passed is not tested again.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+head=$(git rev-parse HEAD)
+marker="$(git rev-parse --git-dir)/verified-push"
+if [[ -f $marker && $(<"$marker") == "$head" ]]; then
+  echo "pre-push: $head already passed, not repeating"; exit 0
+fi
+clean=1; git diff --quiet HEAD -- || { clean=0; echo "pre-push: warning, uncommitted changes are being tested too"; }
+pnpm check
+[[ $clean == 1 ]] && printf "%s" "$head" > "$marker" || true
