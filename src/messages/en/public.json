@@ -451,7 +451,9 @@
     "errShort": "Please write at least {min} characters.",
     "errInvalid": "Please check your email address and question.",
     "errRate": "You have sent several questions already. Please try again later.",
-    "errGeneric": "Your question could not be sent. Please try again in a little while."
+    "errGeneric": "Your question could not be sent. Please try again in a little while.",
+    "closedTitle": "Questions are closed for now",
+    "closedBody": "We are not taking new questions at the moment. Please check back later; meanwhile you can browse the answered masail."
   },
   "TopicsPage": {
     "metaTitle": "Topics",

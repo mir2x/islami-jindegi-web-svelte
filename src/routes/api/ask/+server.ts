@@ -26,6 +26,7 @@ export const POST: RequestHandler = async ({ request }) => {
 	});
 	if (res && res.status < 300) return Response.json({ ok: true }, { status: 201 });
 	if (res?.status === 429) return Response.json({ error: 'rate' }, { status: 429 });
+	if (res?.status === 403) return Response.json({ error: 'closed' }, { status: 403 });
 	if (res?.status === 400) return Response.json({ error: 'invalid' }, { status: 400 });
 	return Response.json({ error: 'unavailable' }, { status: 502 });
 };

@@ -115,6 +115,12 @@ export async function getNamazTimes() {
 }
 export const getNamazTimeDetail = (id: string) => get<NamazTimeDetail>(`/api/namaz-times/${id}`, 3600);
 
+/** Site-wide switches an admin sets; a failed call keeps every feature on. */
+export async function getSiteSettings(): Promise<{ askQuestion: boolean }> {
+	const s = await get<{ askQuestion?: boolean }>('/api/settings', 60);
+	return { askQuestion: s?.askQuestion !== false };
+}
+
 /** CMS-managed static pages, addressed by slug (e.g. 'donation'). */
 export const getPageBySlug = (slug: string) => get<PageDetail>(`/api/pages/by-slug/${slug}`, 600);
 

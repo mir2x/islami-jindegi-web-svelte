@@ -38,7 +38,7 @@
 				return;
 			}
 			const code = (await res.json().catch(() => ({})))?.error;
-			error = code === 'rate' ? t('errRate') : code === 'invalid' ? t('errInvalid') : t('errGeneric');
+			error = code === 'rate' ? t('errRate') : code === 'closed' ? t('closedBody') : code === 'invalid' ? t('errInvalid') : t('errGeneric');
 		} catch {
 			error = t('errGeneric');
 		}

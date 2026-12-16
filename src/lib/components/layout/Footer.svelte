@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import { currentLocale, localePath, useT } from '#lib/i18n/use-t.svelte.ts';
 	import { NAV_LINKS } from './nav-links.ts';
 	import StoreBadges from './StoreBadges.svelte';
@@ -9,7 +10,7 @@
 	const locale = $derived(currentLocale());
 
 	// The CMS-managed static pages, minus 'bismillah-tafseer' which is reader content, not a site page.
-	const SITE_PAGES = [
+	const ALL_SITE_PAGES = [
 		{ key: 'about', href: '/about' },
 		{ key: 'contact', href: '/contact' },
 		{ key: 'donate', href: '/donate' },
@@ -17,6 +18,8 @@
 		{ key: 'askMasail', href: '/ask-masail' },
 		{ key: 'privacyPolicy', href: '/privacy-policy' }
 	];
+	// "Ask a question" is listed only while an admin has it switched on.
+	const SITE_PAGES = $derived(ALL_SITE_PAGES.filter((p) => p.href !== '/ask-masail' || page.data.askQuestion !== false));
 	// The footer lists every section except the three Quran/Hadith/Topics-first entries of the header.
 	const SECTIONS = NAV_LINKS.filter((l) => l.href !== '/quran' && l.href !== '/hadith' && l.href !== '/donate' && l.href !== '/settings');
 	const SOCIAL = [

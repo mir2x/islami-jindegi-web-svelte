@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Switch from '#lib/components/ui/Switch.svelte';
 	import { api } from '../api.ts';
 	import DataTable from '../list/DataTable.svelte';
 	import TableEmpty from '../list/TableEmpty.svelte';
@@ -33,6 +34,28 @@
 		return () => (stale = true);
 	});
 
+	/** The site-wide "ask a question" switch: null until loaded. */
+	let askOn = $state<boolean | null>(null);
+	let savingAsk = $state(false);
+	$effect(() => {
+		api
+			.get<{ askQuestion: boolean }>('/api/settings')
+			.then((s) => (askOn = s.askQuestion))
+			.catch(() => toast.error('Failed to load the ask-a-question setting'));
+	});
+	async function setAsk(on: boolean) {
+		if (savingAsk) return;
+		savingAsk = true;
+		try {
+			askOn = (await api.put<{ askQuestion: boolean }>('/api/settings', { askQuestion: on })).askQuestion;
+			toast.success(on ? 'Ask a question is on' : 'Ask a question is off');
+		} catch {
+			toast.error('Failed to save the setting');
+		} finally {
+			savingAsk = false;
+		}
+	}
+
 	const pages = $derived(Math.max(1, Math.ceil((result?.total ?? 0) / PAGE_SIZE)));
 	const th = 'px-5 py-3.5 text-left text-sm font-semibold text-muted-foreground';
 </script>
@@ -42,6 +65,16 @@
 		<div>
 			<h1 class="text-2xl font-bold tracking-tight">Questions</h1>
 			<p class="mt-1 text-sm text-muted-foreground">Questions visitors sent from the website. Open one to write the answer; it is emailed to them.</p>
+		</div>
+		<div class="flex items-center justify-between gap-4 rounded-xl border border-border bg-card px-4 py-3">
+			<div>
+				<p class="text-sm font-semibold">Accept new questions</p>
+				<p class="text-sm text-muted-foreground">
+					{#if askOn === null}Loading…{:else if askOn}The ask-a-question form is shown on the website and in the app.{:else}Hidden on the website and in the app; new questions are
+						refused. Questions already here can still be answered.{/if}
+				</p>
+			</div>
+			{#if askOn !== null}<Switch checked={askOn} label="Accept new questions" onchange={setAsk} />{/if}
 		</div>
 		<Tabs
 			tabs={TABS}
