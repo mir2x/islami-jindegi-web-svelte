@@ -122,7 +122,7 @@ The dashboards and alerts that read all this are in `../islami-jindegi-rust-api/
 
 ## Deploy
 
-A push to `main` runs `.github/workflows/deploy.yml`, which SSHes to the VPS and runs `~/ij/deploy.sh web <sha>`
+Pushing does not deploy. Push to `main`, then run `../islami-jindegi-rust-api/deploy/ship web`, which SSHes to the server and runs `~/ij/deploy.sh web`
 (source: `../islami-jindegi-rust-api/deploy/build/deploy.sh`). The server fetches the commit, builds the image with podman
 from the `Containerfile` (multi-stage, `node:22-alpine`, non-root), restarts the `ij-web` unit, health-checks it and rolls
 back to the previous image on failure. From any device with SSH access: `ssh ij '~/ij/deploy.sh web'`. The server runbook is
