@@ -38,7 +38,7 @@
 						{:else}<XCircle class="w-3.5 h-3.5 shrink-0 text-destructive" />{/if}
 						<span class="text-xs font-medium truncate flex-1 min-w-0">{job.name}</span>
 						<span class="text-xs text-muted-foreground shrink-0 tabular-nums"
-							>{job.status === 'uploading' ? `${job.progress}%` : job.status === 'queued' ? 'Waiting' : formatBytes(job.size)}</span
+							>{job.status === 'uploading' ? (job.progress < 100 ? `${job.progress}%` : 'Processing…') : job.status === 'queued' ? 'Waiting' : formatBytes(job.size)}</span
 						>
 					</div>
 					{#if job.status === 'uploading'}
