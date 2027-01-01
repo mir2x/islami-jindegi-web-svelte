@@ -15,13 +15,18 @@ export interface MediaItem {
 	updatedAt: string;
 	/** How many content items reference this file. */
 	usageCount: number;
+	/** The latest of them by date; null when unused. */
+	usedBy: Pick<MediaUsage, 'module' | 'title' | 'date'> | null;
 }
 
 export interface MediaUsage {
 	module: string;
 	contentId: string;
 	role: string;
+	/** Empty when the content no longer exists. */
 	title: string;
+	/** The content's own date (as the media library's content-date filter uses it); null when it has none. */
+	date: string | null;
 }
 
 export interface Admin {

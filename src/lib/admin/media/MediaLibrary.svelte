@@ -99,7 +99,7 @@
 					<p class="text-sm">{browser.search || browser.filtered ? 'Try a different search or filter' : 'Upload your first file'}</p>
 				</div>
 			{:else if result}
-				<div class={cn('grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3', browser.loader.loading && 'opacity-60')}>
+				<div class={cn('grid grid-cols-3 sm:grid-cols-4 gap-3', !selected && 'md:grid-cols-6', browser.loader.loading && 'opacity-60')}>
 					{#each result.data as item (item.id)}
 						<MediaTile {item} selected={selected?.id === item.id} onclick={() => (selected = selected?.id === item.id ? null : item)} />
 					{/each}

@@ -11,7 +11,7 @@
 	import { toast } from '../toast.svelte.ts';
 	import Button from '../ui/Button.svelte';
 	import { inputCls, inp } from '../ui/classes.ts';
-	import { formatBytes } from './files.ts';
+	import { formatBytes, formatDay } from './files.ts';
 
 	interface Props {
 		item: MediaItem;
@@ -115,7 +115,7 @@
 		</div>{/if}
 	<div>
 		<p class={label}>Uploaded</p>
-		<p class="text-sm">{new Date(item.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
+		<p class="text-sm">{formatDay(item.createdAt)}</p>
 	</div>
 	<div>
 		<p class={label}>Used by</p>
@@ -129,7 +129,9 @@
 					<li class="flex items-baseline gap-2">
 						<span class="shrink-0 rounded bg-muted px-1.5 py-0.5 text-xs capitalize">{u.module}</span>
 						<span class="break-words">{u.title || 'Deleted item'}</span>
-						<span class="ml-auto shrink-0 text-xs text-muted-foreground">{u.role}</span>
+						<span class="ml-auto shrink-0 text-xs text-muted-foreground"
+							>{u.role}{#if u.date}{' · '}{formatDay(u.date)}{/if}</span
+						>
 					</li>
 				{/each}
 			</ul>
